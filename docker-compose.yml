@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      # ローカルのコード変更をコンテナに即座に反映するための設定
+      # （本番環境では不要ですが、開発環境で便利です）
+      - .:/app
+    environment:
+      # .envファイルから環境変数を読み込む
+      - ESTAT_API_KEY=${ESTAT_API_KEY}
+    restart: always # コンテナが落ちた際に自動的に再起動する設定
